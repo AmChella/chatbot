@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { Button } from './components/ui/button';
 
 function App() {
   const [message, setMessage] = useState("")
@@ -11,9 +12,10 @@ function App() {
   }, []);
 
   return (
-    <>
-      <p className='font-bold p-4 text-4xl'>{message}</p>
-    </>
+    <div className="p-4">
+      <p className='font-bold text-4xl'>{message}</p>
+      <Button className="caret-black">Click me</Button>
+    </div>
   )
 }
 
