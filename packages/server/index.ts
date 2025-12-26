@@ -10,6 +10,10 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello from the server!');
 });
 
+app.get('/api/health', (req: Request, res: Response) => {
+    res.json({ status: 'OK' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
