@@ -20,7 +20,7 @@ type Message = {
 
 const Chatbot = () => {
   const [messages, setMessages] = useState<Message[]>([]);
-  const conversationId = useRef(crypto.randomUUID());
+  const [conversationId] = useState(() => crypto.randomUUID());
   const { register, handleSubmit, reset, formState } = useForm<FormData>();
   const onSubmit = useCallback(
     async ({ prompt }: FormData) => {
@@ -31,14 +31,14 @@ const Chatbot = () => {
       reset();
       const { data } = await axios.post<ChatResponse>('/api/chat', {
         prompt,
-        conversationId: conversationId.current,
+        conversationId: conversationId,
       });
       setMessages((prevMessages) => [
         ...prevMessages,
         { content: data.message, role: 'bot' },
       ]);
     },
-    [reset]
+    [reset, conversationId]
   );
   const onKeyDown = (e: React.KeyboardEvent<HTMLFormElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
