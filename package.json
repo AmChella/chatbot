@@ -11,5 +11,11 @@
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "dev": "bun run index.ts"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
 }
