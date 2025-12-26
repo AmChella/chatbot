@@ -14,7 +14,7 @@ function App() {
   return (
     <div className="p-4">
       <p className="font-bold text-4xl">{message}</p>
-      <Button className="caret-black">Click me!</Button>
+      <Button className="caret-amber-700">Click me!</Button>
     </div>
   );
 }
