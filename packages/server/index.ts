@@ -11,6 +11,7 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.get('/api/health', (req: Request, res: Response) => {
+    console.info("Health check endpoint called");
     res.json({ status: 'OK' });
 });
 
